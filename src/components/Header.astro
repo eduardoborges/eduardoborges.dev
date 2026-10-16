@@ -7,8 +7,8 @@ const isEn = pathname === '/en' || pathname.startsWith('/en/');
   <a href={isEn ? '/en/' : '/'} class="header-logo">eduardo<span class="dot">.</span></a>
   <nav aria-label={isEn ? 'main navigation' : 'navegação principal'}>
     <a href="/posts" class={pathname.startsWith('/posts') ? 'active' : ''}>blog</a>
-    <a href="https://linkedin.com/in/euduardoborges" target="_blank" rel="noopener noreferrer">linkedin</a>
-    <a href="https://github.com/eduardoborges" target="_blank" rel="noopener noreferrer">github</a>
+    <a href="https://linkedin.com/in/euduardoborges" class="ext" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://github.com/eduardoborges" class="ext" target="_blank" rel="noopener noreferrer">github</a>
     <span class="lang">
       <a href="/" class={!isEn ? 'active' : ''} aria-label="pt, português">pt</a>/<a href="/en/" class={isEn ? 'active' : ''} aria-label="en, english">en</a>
     </span>

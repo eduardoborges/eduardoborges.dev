@@ -1007,6 +1007,11 @@ footer {
     padding: 0 20px;
   }
 
+  /* linkedin e github não cabem no celular; na home eles estão nos links do hero */
+  header nav .ext {
+    display: none;
+  }
+
   main {
     padding: 30px 20px 50px;
   }
