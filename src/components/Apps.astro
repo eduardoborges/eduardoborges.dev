@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  lang: 'pt' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const t = {
+  pt: {
+    description: 'apps que eu fiz pra mac e pra mesa: zeca, claudio e droidhub.',
+    intro: 'coisas que fiz pra resolver problema meu e deixei abertas no github.',
+  },
+  en: {
+    description: 'apps I built for the mac and the desk: zeca, claudio and droidhub.',
+    intro: 'things I built to fix my own problems and left open on github.',
+  },
+}[lang];
+
+const apps = [
+  {
+    id: 'zeca',
+    platform: 'macos 15+',
+    site: 'https://zeca.eduardoborges.dev',
+    pt: 'grava reunião no mac, transcreve e resume. o áudio nunca sai da máquina. funciona com zoom, meet, teams ou qualquer app que faça barulho. o nome é de um cachorro de verdade.',
+    en: 'records meetings on your mac, transcribes and summarizes them. the audio never leaves the machine. works with zoom, meet, teams or any app that makes sound. named after a real dog.',
+  },
+  {
+    id: 'claudio',
+    platform: 'macos + esp32-s3',
+    pt: 'display de mesa pro claude code. mostra os limites de uso, cada sessão aberta e o que ela está fazendo, numa telinha amoled do lado do teclado. o app de mac fica na barra de menu e manda tudo por bluetooth. claudio é nome comum no brasil e uma piada com o claude.',
+    en: "a desk display for claude code. shows usage limits, every open session and what it's doing, on a small amoled next to the keyboard. the mac app sits in the menu bar and feeds it over bluetooth. claudio is a common brazilian name, and a joke on claude.",
+  },
+  {
+    id: 'droidhub',
+    platform: 'macos 26+',
+    pt: 'emuladores e celulares android numa janela normal do mac, com a tela ao vivo e clicável. não tem toolbar flutuante, então o yabai organiza como qualquer outro app. feito em swift em cima do scrcpy.',
+    en: 'android emulators and phones in a regular mac window, with the screen live and clickable. no floating toolbar, so yabai tiles it like any other app. built in swift on top of scrcpy.',
+  },
+];
+---
+
+<Base title="apps" description={t.description}>
+  <main>
+    <h1 class="page-title">apps</h1>
+    <p>{t.intro}</p>
+
+    {apps.map(app => {
+      const github = `https://github.com/eduardoborges/${app.id}`;
+      return (
+        <section class="list-item">
+          <div class="app-head">
+            <img src={`/apps/${app.id}.png`} alt="" width="64" height="64" />
+            <div>
+              <h2><a href={app.site ?? github} target="_blank" rel="noopener noreferrer">{app.id}</a></h2>
+              <span class="meta">{app.platform}</span>
+            </div>
+          </div>
+          <div class="description">{app[lang]}</div>
+          <pre><code>brew install --cask eduardoborges/tap/{app.id}</code></pre>
+          <div class="hero-links">
+            <a href={github} target="_blank" rel="noopener noreferrer">github</a>
+            {app.site && <a href={app.site} target="_blank" rel="noopener noreferrer">site</a>}
+          </div>
+        </section>
+      );
+    })}
+  </main>
+</Base>

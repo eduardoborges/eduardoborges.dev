@@ -923,6 +923,17 @@ pre code {
   margin-bottom: 24px;
 }
 
+.page-title + p {
+  margin-bottom: 24px;
+}
+
+.app-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
 /* Table */
 
 table {
