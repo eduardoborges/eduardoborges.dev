@@ -9,11 +9,11 @@ const { lang } = Astro.props;
 
 const t = {
   pt: {
-    description: 'apps que eu fiz: bulkfit, zeca, claudio e droidhub.',
+    description: 'apps que eu fiz: bulkfit, zeca, claudio, droidhub e rato.',
     intro: 'apps que eu fiz. os de mac estão abertos no github.',
   },
   en: {
-    description: "apps I've built: bulkfit, zeca, claudio and droidhub.",
+    description: "apps I've built: bulkfit, zeca, claudio, droidhub and rato.",
     intro: "apps I've built. the mac ones are open source on github.",
   },
 }[lang];
@@ -58,6 +58,13 @@ const apps: {
     links: { github: github('droidhub') },
     pt: 'emuladores e celulares android numa janela normal do mac, com a tela ao vivo e clicável. não tem toolbar flutuante, então o yabai organiza como qualquer outro app. feito em swift em cima do scrcpy.',
     en: 'android emulators and phones in a regular mac window, with the screen live and clickable. no floating toolbar, so yabai tiles it like any other app. built in swift on top of scrcpy.',
+  },
+  {
+    id: 'rato',
+    platform: 'macos 13+',
+    links: { github: github('rato') },
+    pt: 'bateria, dpi, polling e luz do mouse logitech na barra de menu, sem o g hub. mostra quantas horas de uso ainda restam e grava os ajustes no próprio mouse. rato é como se diz mouse em portugal.',
+    en: 'battery, dpi, polling rate and lighting for a logitech mouse in the menu bar, without g hub. shows how many hours of use are left and saves the settings on the mouse itself. rato is what they call a mouse in portugal.',
   },
 ];
 ---
