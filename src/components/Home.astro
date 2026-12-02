@@ -22,7 +22,6 @@ const t = {
     posts: 'postagens do blog',
     xp: 'experiência',
     present: 'atual',
-    frontView: 'vista frontal',
     cols: ['cargo', 'empresa', 'período'],
   },
   en: {
@@ -37,7 +36,6 @@ const t = {
     posts: 'blog posts',
     xp: 'experience',
     present: 'present',
-    frontView: 'front view',
     cols: ['role', 'company', 'period'],
   },
 }[lang];
@@ -92,7 +90,7 @@ const firstYear = experience.at(-1)!.period.slice(0, 4);
           <a href="https://github.com/eduardoborges" target="_blank" rel="noopener noreferrer">github</a>
         </div>
       </div>
-      <AsciiPortrait caption={t.frontView} />
+      <AsciiPortrait />
     </div>
 
     <p class="now-playing">

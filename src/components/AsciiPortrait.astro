@@ -2,12 +2,6 @@
 // gerado por scripts/ascii-portrait.mjs a partir de public/me-withoutbg.png
 import art from './ascii-portrait.html?raw';
 
-interface Props {
-  caption: string;
-}
-
-const { caption } = Astro.props;
-
 const all = art.split('\n');
 const plain = all.map(l => l.replace(/<[^>]+>/g, ''));
 // linhas vazias do topo (área transparente do png) saem, pra cota abraçar o busto;
@@ -67,9 +61,6 @@ const mid = (x0 + w) / 2;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       document.currentScript.previousElementSibling.classList.add('will-draw');
   </script>
-  <figcaption>
-    {caption} <span>1:1</span>
-  </figcaption>
 </figure>
 
 <script>

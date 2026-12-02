@@ -359,21 +359,6 @@ main > :last-child {
   margin: 0;
 }
 
-.fig figcaption {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-top: 14px;
-  font-size: .7rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--heading);
-}
-
-.fig figcaption span {
-  color: var(--muted);
-}
-
 .fig svg {
   overflow: visible;
 }
