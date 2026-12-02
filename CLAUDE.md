@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Site pessoal (eduardoborges.dev). Astro 5 estático, hospedado no Cloudflare Pages. Tooling via mise (node 25, pnpm 11).
+Site pessoal (eduardoborges.dev). Astro 7 estático, hospedado no Cloudflare Pages. Tooling via mise (node 26, pnpm 12).
 
 ## Comandos
 
