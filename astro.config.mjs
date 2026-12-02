@@ -11,6 +11,8 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   compressHTML: true,
+  // css inline tira uma ida e volta do caminho crítico (FCP no mobile)
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap()],
   markdown: {
     shikiConfig: {
