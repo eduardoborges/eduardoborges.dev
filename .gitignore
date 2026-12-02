@@ -5,3 +5,5 @@ dist
 .astro
 .mise
 .pnpm-store
+.dev.vars
+.wrangler

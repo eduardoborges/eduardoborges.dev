@@ -17,7 +17,7 @@ const t = {
     bioAnd: 'e',
     bioOss: 'Mantenho projetos open source com 100k+ downloads semanais.',
     listening: 'ouvindo',
-    tracked: '· rastreado por lastfm',
+    tracked: '· rastreado pelo spotify',
     loading: 'bip bop carregando...',
     posts: 'postagens do blog',
     xp: 'experiência',
@@ -31,7 +31,7 @@ const t = {
     bioAnd: 'and',
     bioOss: 'I maintain open source projects with 100k+ weekly downloads.',
     listening: 'listening to',
-    tracked: '· tracked by lastfm',
+    tracked: '· tracked by spotify',
     loading: 'beep boop loading...',
     posts: 'blog posts',
     xp: 'experience',
@@ -129,9 +129,10 @@ const firstYear = experience.at(-1)!.period.slice(0, 4);
     const el = document.getElementById("last-played") as HTMLAnchorElement;
     (async () => {
       try {
-        const data = await fetch("https://tools.borges.workers.dev/recent-tracks").then(r => r.json());
-        const track = data.recenttracks.track[0];
-        el.innerText = `${String(track.name).toLowerCase()} - ${String(track.artist["#text"]).toLowerCase()}`;
+        const res = await fetch("/api/now-playing");
+        if (!res.ok) throw new Error(String(res.status));
+        const track = await res.json();
+        el.innerText = `${String(track.name).toLowerCase()} - ${String(track.artist).toLowerCase()}`;
         el.href = String(track.url);
       } catch {
         el.innerText = "[oops 😔... something went wrong]";

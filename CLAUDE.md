@@ -40,6 +40,12 @@ Push na `main` dispara o deploy via GitHub Actions (`.github/workflows/cd.yml`) 
 - **wght-hover** (`Base.astro`): quebra o texto de `h1/h2/h3/a` em spans `.wght-char` e modula `font-variation-settings 'wght'` pela distância ao cursor (elemento afina pra 100, zona do cursor engorda até 800, raio 60px, falloff sqrt). O `h1` do hero fica de fora (tem a própria animação de onda). Fonte mono variável = peso não desloca layout.
 - **AsciiPortrait** (`src/components/AsciiPortrait.astro`): figura com cotas reais (calculadas do ascii no frontmatter) e chão hachurado. No load o `<pre>` vira canvas em três chapas, uma por canal de cor; uma "plotter" imprime de baixo pra cima com os canais defasados (atraso × 1.16, × 1, × 0.84) e as cotas se desenham quando ela termina (`.is-on`). Hover revela a foto real (`public/me-withoutbg.png`) célula a célula, com a borda da lente em três anéis que seguem o cursor com atraso. As linhas vazias do topo do ascii são cortadas e o `data-crop` mantém a foto alinhada. Fallback sem JS/reduced-motion: `<pre>` estático com as cotas.
 
+### Ouvindo agora (Spotify)
+
+- `functions/api/now-playing.ts` (Pages Function) devolve a música tocando ou, se nada toca, a última. Os secrets `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` e `SPOTIFY_REFRESH_TOKEN` ficam no Pages (produção) e no `.dev.vars` local.
+- **Pegadinha**: o refresh token vale 180 dias. Quando a home mostrar o "oops", gere outro com `scripts/spotify-token.mjs` e atualize o secret.
+- `pnpm dev` não roda functions; pra testar use `pnpm build && pnpm exec wrangler pages dev dist`.
+
 ### Prancha técnica
 
 - A coluna de 800px é a prancha: grid milimetrado (10px e 100px) com as linhas no fim de cada célula, então bordas de caixas com medida múltipla de 10px caem em cima delas. Zonas 1 a 8 no topo e no pé, title block no rodapé.
