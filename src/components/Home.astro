@@ -23,7 +23,6 @@ const t = {
     xp: 'experiência',
     present: 'atual',
     frontView: 'vista frontal',
-    redraw: 'redesenhar',
     cols: ['cargo', 'empresa', 'período'],
   },
   en: {
@@ -39,7 +38,6 @@ const t = {
     xp: 'experience',
     present: 'present',
     frontView: 'front view',
-    redraw: 'redraw',
     cols: ['role', 'company', 'period'],
   },
 }[lang];
@@ -94,7 +92,7 @@ const firstYear = experience.at(-1)!.period.slice(0, 4);
           <a href="https://github.com/eduardoborges" target="_blank" rel="noopener noreferrer">github</a>
         </div>
       </div>
-      <AsciiPortrait caption={t.frontView} redraw={t.redraw} />
+      <AsciiPortrait caption={t.frontView} />
     </div>
 
     <p class="now-playing">

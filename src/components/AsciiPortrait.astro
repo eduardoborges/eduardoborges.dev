@@ -4,10 +4,9 @@ import art from './ascii-portrait.html?raw';
 
 interface Props {
   caption: string;
-  redraw: string;
 }
 
-const { caption, redraw } = Astro.props;
+const { caption } = Astro.props;
 
 const all = art.split('\n');
 const plain = all.map(l => l.replace(/<[^>]+>/g, ''));
@@ -70,7 +69,6 @@ const mid = (x0 + w) / 2;
   </script>
   <figcaption>
     {caption} <span>1:1</span>
-    <button type="button">{redraw}</button>
   </figcaption>
 </figure>
 
@@ -185,7 +183,7 @@ const mid = (x0 + w) / 2;
     const LAG = [1.16, 1, 0.84].map(k => k * 220);
     const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
     const head = (ms: number) => rect.height * (1 - ease(Math.min(1, Math.max(0, ms / PRINT))));
-    let start = performance.now();
+    const start = performance.now();
 
     // lente: mesma física, cada anel persegue o cursor com seu atraso
     const R = 45;
@@ -276,16 +274,6 @@ const mid = (x0 + w) / 2;
       mx = my = OFF;
       paint();
     });
-
-    const replay = portrait.parentElement?.querySelector('button');
-    if (replay) {
-      replay.style.visibility = 'visible';
-      replay.addEventListener('click', () => {
-        portrait.classList.remove('is-on');
-        start = performance.now();
-        paint();
-      });
-    }
 
     paint();
   }
