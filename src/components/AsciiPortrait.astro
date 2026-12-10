@@ -113,32 +113,42 @@ const mid = (x0 + w) / 2;
     const inks = ['--ch1', '--ch2', '--ch3'].map(prop);
     const muted = prop('--muted');
 
-    // uma chapa por canal: alinhadas, screen (escuro) ou multiply (claro)
-    // somam de volta a cor original
-    const paper = blend === 'multiply' ? 255 : 0;
-    const plates = [0, 1, 2].map(i => {
-      const plate = layer();
-      const pctx = plate.getContext('2d')!;
-      pctx.scale(dpr, dpr);
-      pctx.font = `${cellH / 1.2}px 'JetBrains Mono Variable', ui-monospace, Menlo, monospace`;
-      pctx.textBaseline = 'top';
-      const channel = (color: string) => {
-        pctx.fillStyle = color; // o canvas normaliza pra #rrggbb
-        const rgb = [paper, paper, paper];
-        rgb[i] = parseInt(String(pctx.fillStyle).slice(1 + i * 2, 3 + i * 2), 16);
-        return `rgb(${rgb})`;
-      };
-      const base = channel(muted);
-      const red = channel(inks[0]);
+    const typeset = (color: (red: boolean) => string) => {
+      const sheet = layer();
+      const sctx = sheet.getContext('2d')!;
+      sctx.scale(dpr, dpr);
+      sctx.font = `${cellH / 1.2}px 'JetBrains Mono Variable', ui-monospace, Menlo, monospace`;
+      sctx.textBaseline = 'top';
+      const fills = { base: color(false), red: color(true) };
       grid.forEach((line, row) =>
         line.forEach((cell, col) => {
           if (cell.ch === ' ') return;
-          pctx.fillStyle = cell.red ? red : base;
-          pctx.fillText(cell.ch, col * cellW, row * cellH);
+          sctx.fillStyle = cell.red ? fills.red : fills.base;
+          sctx.fillText(cell.ch, col * cellW, row * cellH);
         })
       );
-      return plate;
-    });
+      return sheet;
+    };
+
+    const probe = document.createElement('canvas').getContext('2d')!;
+    const channelOf = (color: string, i: number) => {
+      probe.fillStyle = color; // o canvas normaliza pra #rrggbb
+      return parseInt(String(probe.fillStyle).slice(1 + i * 2, 3 + i * 2), 16);
+    };
+
+    // uma chapa por canal, só pra impressão: com screen (escuro) ou multiply
+    // (claro) elas se separam em movimento
+    const paper = blend === 'multiply' ? 255 : 0;
+    const plates = [0, 1, 2].map(i =>
+      typeset(red => {
+        const rgb = [paper, paper, paper];
+        rgb[i] = channelOf(red ? inks[0] : muted, i);
+        return `rgb(${rgb})`;
+      })
+    );
+    // parada, a figura usa a chapa neutra: as três chapas somadas no canvas
+    // deixam esverdeadas as bordas antisserrilhadas das letras
+    const proof = typeset(red => (red ? inks[0] : muted));
 
     const canvas = layer();
     canvas.className = 'ascii-canvas';
@@ -169,7 +179,7 @@ const mid = (x0 + w) / 2;
 
     // impressão: a cabeça sobe do chão ao topo e cada canal sai do bico com
     // atraso (ch1 × 1.16, ch2, ch3 × 0.84). em velocidade os bicos se separam
-    // e a frente impressa passa pelas cores; parados, somam branco
+    // e a frente impressa passa pelas cores; no fim entra a chapa neutra
     const PRINT = 1500;
     const LAG = [1.16, 1, 0.84].map(k => k * 220);
     const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
@@ -190,14 +200,14 @@ const mid = (x0 + w) / 2;
       const printing = ms < PRINT + LAG[0];
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      ctx.save();
-      ctx.globalCompositeOperation = blend;
-      plates.forEach((plate, i) => {
-        const y = printing ? head(ms - LAG[i]) : 0;
-        if (y < rect.height)
-          ctx.drawImage(plate, 0, y * dpr, W, H - y * dpr, 0, y, rect.width, rect.height - y);
-      });
       if (printing) {
+        ctx.save();
+        ctx.globalCompositeOperation = blend;
+        plates.forEach((plate, i) => {
+          const y = head(ms - LAG[i]);
+          if (y < rect.height)
+            ctx.drawImage(plate, 0, y * dpr, W, H - y * dpr, 0, y, rect.width, rect.height - y);
+        });
         inks.forEach((ink, i) => {
           const y = Math.round(head(ms - LAG[i])) + 0.5;
           ctx.strokeStyle = ink;
@@ -206,8 +216,10 @@ const mid = (x0 + w) / 2;
           ctx.lineTo(rect.width, y);
           ctx.stroke();
         });
+        ctx.restore();
+      } else {
+        ctx.drawImage(proof, 0, 0, rect.width, rect.height);
       }
-      ctx.restore();
 
       let moving = false;
       if (!printing && mx !== OFF) {
