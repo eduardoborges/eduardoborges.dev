@@ -3,6 +3,8 @@ title: "Array search predicates and an old villain, `this`"
 date: 2022-11-17T23:19:30-03:00
 lang: "en"
 slug: "array-predicates-and-an-old-villain-this"
+translationKey: "array-predicates-this"
+description: "how the second argument of find, filter and map sets this inside the predicate, and how to use it to reuse array search functions in javascript."
 tags: ["javascript", "performance"]
 draft: false
 ---

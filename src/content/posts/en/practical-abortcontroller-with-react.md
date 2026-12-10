@@ -3,6 +3,8 @@ title: "Practical use of AbortController with React"
 date: 2026-02-26T12:00:00-03:00
 lang: "en"
 slug: "practical-abortcontroller-with-react"
+translationKey: "abortcontroller-react"
+description: "how to use AbortController in react to cancel fetch requests, clean up useEffect and event listeners, with a real debounced search example."
 tags: ["javascript", "react", "performance"]
 draft: false
 ---

@@ -2,6 +2,7 @@
 title: "O que aprendi nesses 10 anos trabalhando com Tech"
 date: 2023-01-10T12:00:17-03:00
 draft: true
+translationKey: "10-anos-tech"
 ---
 
 Antes de mais nada agradecer a galera do Boogarins pelo seu [segundo album sensacional](https://open.spotify.com/album/3THs8EgoGs9oSKahSlN4yP?si=GMrkHjedRaeYBhGcwO6poQ) que inspirou esse post.

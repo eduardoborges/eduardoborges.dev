@@ -4,6 +4,7 @@ date: 2023-01-10T12:00:17-03:00
 lang: "en"
 draft: true
 slug: "what-ive-learned-in-10-years-in-tech"
+translationKey: "10-anos-tech"
 ---
 
 First off, thanks to the folks in Boogarins for their [amazing second album](https://open.spotify.com/album/3THs8EgoGs9oSKahSlN4yP?si=GMrkHjedRaeYBhGcwO6poQ) that inspired this post.

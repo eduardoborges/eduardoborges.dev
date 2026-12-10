@@ -27,12 +27,13 @@ Push na `main` dispara o deploy via GitHub Actions (`.github/workflows/cd.yml`) 
 
 - PT é servido na raiz (`/`, `/posts/...`); EN duplicado sob `src/pages/en/`. Não usa roteamento i18n do Astro além do config básico — as rotas EN são arquivos próprios.
 - A home é um componente compartilhado (`src/components/Home.astro`) com prop `lang` e dicionário de strings inline. Header/Footer detectam o idioma pelo pathname.
-- `Base.astro` cuida de `<html lang>`, og:locale, hreflang (só na home) e meta descriptions por idioma.
+- `Base.astro` cuida de `<html lang>`, og:locale, meta descriptions por idioma e do título: sem `title` é a home (nome e função), com `title` vira `<título> · Eduardo Borges`. O hreflang só sai nas páginas que passam `alternates` (home, apps, lista de posts e posts traduzidos).
 
 ### Posts (content collection)
 
 - Coleção única `posts` (`src/content.config.ts`, glob loader). Originais em PT na raiz de `src/content/posts/`, traduções EN em `src/content/posts/en/` com `lang: "en"` no frontmatter.
 - **Pegadinha**: o glob loader usa o `slug` do frontmatter como id da entry, então filtrar por pasta (`id.startsWith('en/')`) NÃO funciona. Todo `getCollection('posts', ...)` deve filtrar por `data.lang` — senão posts EN vazam nas páginas PT e vice-versa.
+- Original e tradução levam o mesmo `translationKey` no frontmatter; é ele que liga os dois no hreflang. Sem a chave, o post sai sem alternate.
 - Tags (`/tags/...`) são só PT.
 
 ### Efeitos interativos (scripts inline, sem framework)

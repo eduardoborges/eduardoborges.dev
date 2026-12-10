@@ -2,6 +2,8 @@
 title: "Predicados de busca em Arrays com um antigo vilão, o `this`"
 date: 2022-11-17T23:19:30-03:00
 slug: "predicados-em-arrays-com-um-antigo-vilao-o-this"
+translationKey: "array-predicates-this"
+description: "como o segundo parâmetro de find, filter e map define o this do predicado, e como usar isso pra reaproveitar funções de busca em arrays no javascript."
 tags: ["javascript", "performance"]
 draft: false
 ---

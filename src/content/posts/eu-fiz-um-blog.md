@@ -2,6 +2,8 @@
 title: "Sim, eu fiz um blog ✨"
 date: 2022-11-17T12:11:46-03:00
 slug: "sim-eu-fiz-um-blog"
+translationKey: "blog"
+description: "o primeiro post do blog: por que escrevo em português e por que vou tratar isso aqui como passatempo, quase uma terapia."
 ---
 
 É, eu fiz um blog. Realmente não tenho ideia do que irei escrever aqui. Inicialmente, eu queria escrever em inglês para praticar (não é lá dos melhores) e por ser um padrão hoje em dia. Mas justamente por ser um padrão que tem muito conteúdo em inglês.

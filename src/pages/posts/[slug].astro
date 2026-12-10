@@ -15,7 +15,19 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const slug = post.data.slug || post.id;
-const permalink = `https://eduardoborges.dev/posts/${slug}`;
+const permalink = `https://eduardoborges.dev/posts/${slug}/`;
+
+const translation = post.data.translationKey
+  ? (await getCollection("posts", (p) =>
+      p.data.lang === "en" &&
+      p.data.translationKey === post.data.translationKey &&
+      (import.meta.env.DEV || !p.data.draft),
+    ))[0]
+  : undefined;
+const alternates = translation && {
+  pt: `/posts/${slug}/`,
+  en: `/en/posts/${translation.data.slug || translation.id}/`,
+};
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-US", {
@@ -33,7 +45,7 @@ const jsonLd = JSON.stringify({
   author: {
     "@type": "Person",
     name: "Eduardo Borges",
-    url: "https://eduardoborges.dev",
+    url: "https://eduardoborges.dev/",
   },
   ...(post.data.description && { description: post.data.description }),
   ...(post.data.tags?.length && { keywords: post.data.tags.join(", ") }),
@@ -43,6 +55,7 @@ const jsonLd = JSON.stringify({
 <Base
   title={post.data.title}
   description={post.data.description}
+  alternates={alternates}
   article={{
     publishedTime: post.data.date.toISOString(),
     tags: post.data.tags,

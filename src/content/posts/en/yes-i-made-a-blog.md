@@ -3,6 +3,8 @@ title: "Yes, I made a blog ✨"
 date: 2022-11-17T12:11:46-03:00
 lang: "en"
 slug: "yes-i-made-a-blog"
+translationKey: "blog"
+description: "the blog's first post: why I write in portuguese and why I treat this as a hobby, almost a kind of therapy."
 ---
 
 Yeah, I made a blog. I honestly have no idea what I'll write here. At first I wanted to write in English to practice (it's not great) and because it's the standard these days. But that's exactly the problem, there's already tons of content in English out there.

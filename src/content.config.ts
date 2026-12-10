@@ -9,6 +9,8 @@ const posts = defineCollection({
     lang: z.enum(['pt-br', 'en']).optional().default('pt-br'),
     draft: z.boolean().optional().default(false),
     slug: z.string().optional(),
+    // mesmo valor no original e na tradução, pro hreflang ligar os dois
+    translationKey: z.string().optional(),
     tags: z.array(z.string()).optional().default([]),
     description: z.string().optional(),
     tldr: z.string().optional(),
