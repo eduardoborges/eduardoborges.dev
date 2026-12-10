@@ -2,17 +2,12 @@
 const year = new Date().getFullYear();
 const { pathname } = Astro.url;
 const isEn = pathname === '/en' || pathname.startsWith('/en/');
-const t = isEn
-  ? { built: 'built with', hosted: 'hosted on', scale: 'scale' }
-  : { built: 'feito com', hosted: 'hospedado por', scale: 'escala' };
+const hosted = isEn ? 'hosted on' : 'hospedado por';
 ---
 
 <footer>
   <div class="title-block">
-    <span class="id">eduardoborges.dev</span>
-    <span><span class="k">{t.built}</span><a href="https://astro.build" target="_blank" rel="noopener noreferrer">astro</a></span>
-    <span><span class="k">{t.hosted}</span><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer">cloudflare pages</a></span>
-    <span><span class="k">{t.scale}</span>1:1</span>
+    <span><span class="k">{hosted}</span><a href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer">cloudflare pages</a></span>
     <span>{year}</span>
   </div>
 </footer>
