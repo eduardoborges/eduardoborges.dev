@@ -195,14 +195,9 @@ header {
   letter-spacing: -.5px;
 }
 
-/* aberração cromática: o ponto fica sempre separado, o nome inteiro separa no hover */
-.header-logo .dot,
-.header-logo:hover {
+/* aberração cromática fixa só no ponto do logo */
+.header-logo .dot {
   text-shadow: -1.5px 0 var(--ch1), 1.5px 0 var(--ch3);
-}
-
-.header-logo:hover .dot {
-  text-shadow: -3px 0 var(--ch1), 3px 0 var(--ch3);
 }
 
 header nav {
@@ -315,15 +310,6 @@ main > :last-child {
 .hero a:hover {
   color: var(--heading);
   border-bottom-color: var(--heading);
-}
-
-/* links de texto: no hover os canais se separam */
-.hero p a:hover,
-.now-playing a:hover,
-.body a:hover,
-.title small a:hover,
-.title-block a:hover {
-  text-shadow: -1px 0 var(--ch1), 1px 0 var(--ch3);
 }
 
 .hero-links {
