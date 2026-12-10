@@ -20,9 +20,6 @@ const t = {
     tracked: '· rastreado pelo spotify',
     loading: 'bip bop carregando...',
     posts: 'postagens do blog',
-    xp: 'experiência',
-    present: 'atual',
-    cols: ['cargo', 'empresa', 'período'],
   },
   en: {
     description: "eduardo borges' site — software engineer, from bahia, former vaqueiro.",
@@ -34,9 +31,6 @@ const t = {
     tracked: '· tracked by spotify',
     loading: 'beep boop loading...',
     posts: 'blog posts',
-    xp: 'experience',
-    present: 'present',
-    cols: ['role', 'company', 'period'],
   },
 }[lang];
 
@@ -48,20 +42,6 @@ const posts = (
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-const experience = [
-  { role: 'senior product engineer', company: 'wealthcounsel', period: `2026 ~ ${t.present}` },
-  { role: 'staff software engineer', company: 'solfácil', period: '2024 ~ 2026' },
-  { role: 'principal engineer & cto', company: 'inhouse market', period: '2023 ~ 2024' },
-  { role: 'staff software engineer', company: 'stone', period: '2022 ~ 2023' },
-  { role: 'senior engineering manager', company: 'capitual', period: '2021 ~ 2022' },
-  { role: 'tech lead', company: 'americanas s.a.', period: '2020 ~ 2021' },
-  { role: 'senior software engineer', company: 'stone', period: '2019 ~ 2020' },
-  { role: 'founding engineer, mobile', company: 'capitual', period: '2018 ~ 2019' },
-  { role: 'software engineer', company: 'getinfo', period: '2016 ~ 2017' },
-  { role: 'fullstack engineer', company: 'freelance', period: '2013 ~ 2017' },
-];
-const firstYear = experience.at(-1)!.period.slice(0, 4);
 ---
 
 <Base title="Eduardo" ogImage="/me.jpeg" description={t.description}>
@@ -107,22 +87,6 @@ const firstYear = experience.at(-1)!.period.slice(0, 4);
         </li>
       ))}
     </ul>
-
-    <h2><span>{t.xp}</span><small>{firstYear} ~ {t.present}</small></h2>
-    <table class="schedule">
-      <thead>
-        <tr>{t.cols.map(c => <th scope="col">{c}</th>)}</tr>
-      </thead>
-      <tbody>
-        {experience.map(x => (
-          <tr>
-            <td>{x.role}</td>
-            <td>{x.company}</td>
-            <td>{x.period}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   </main>
 
   <script>

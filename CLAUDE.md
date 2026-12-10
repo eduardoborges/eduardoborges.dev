@@ -59,5 +59,5 @@ Push na `main` dispara o deploy via GitHub Actions (`.github/workflows/cd.yml`) 
 
 ## Convenções
 
-- Copy é lowercase estilizado. Exceção: rótulos de anotação (títulos de seção da home, cabeçalho da tabela, title block) ficam em caixa alta, como numa prancha.
+- Copy é lowercase estilizado. Exceção: rótulos de anotação (títulos de seção da home, title block) ficam em caixa alta, como numa prancha.
 - Commits sem atribuição a Claude/Anthropic.
